@@ -21,19 +21,7 @@ export const Navigation = () => {
         </a>
         <div className="flex items-center gap-5 md:gap-8">
           <a
-            href="#experience"
-            className="nav-link hidden sm:inline-block"
-          >
-            Experience
-          </a>
-          <a
-            href="#projects"
-            className="nav-link hidden sm:inline-block"
-          >
-            Projects
-          </a>
-          <a
-            href="/resume.pdf?v=20260929-2"
+            href="/resume.pdf?v=20261205"
             target="_blank"
             rel="noopener noreferrer"
             className="nav-link"
@@ -47,6 +35,18 @@ export const Navigation = () => {
             className="nav-link"
           >
             GitHub
+          </a>
+          <a
+            href="#experience"
+            className="nav-link hidden sm:inline-block"
+          >
+            Experience
+          </a>
+          <a
+            href="#projects"
+            className="nav-link hidden sm:inline-block"
+          >
+            Projects
           </a>
         </div>
       </div>

@@ -1,3 +1,4 @@
+import { LogoArt } from "@/components/LogoArt";
 import { projects } from "@/content";
 
 export const Projects = () => {
@@ -9,7 +10,7 @@ export const Projects = () => {
 
       <ul className="company-grid">
         {projects.map((project) => (
-          <li key={project.title} className="fade-in-view">
+          <li key={project.title}>
             {project.href ? (
               <a
                 href={project.href}
@@ -19,7 +20,7 @@ export const Projects = () => {
                 aria-label={`View ${project.title}`}
               >
                 <div className="logo-stage project-logo-stage">
-                  <img src={project.logo} alt={`${project.title} logo`} loading="lazy" />
+                  <LogoArt id={project.logo} />
                 </div>
 
                 <div className="company-card-copy">
@@ -38,7 +39,7 @@ export const Projects = () => {
             ) : (
               <article className="company-card">
                 <div className="logo-stage project-logo-stage">
-                  <img src={project.logo} alt={`${project.title} logo`} loading="lazy" />
+                  <LogoArt id={project.logo} />
                 </div>
 
                 <div className="company-card-copy">

@@ -1,0 +1,10 @@
+# Cloudflare static-asset caching. Vite emits content-hashed files under /assets, so they never change.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Media and logos are renamed (or query-busted) when replaced.
+/media/*
+  Cache-Control: public, max-age=2592000
+
+/logos/*
+  Cache-Control: public, max-age=2592000

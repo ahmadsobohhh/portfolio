@@ -1,5 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -175,7 +173,7 @@
   }
 
   .nav-link {
-    @apply text-xs uppercase tracking-[0.18em] text-foreground/65 no-underline transition-colors hover:text-accent;
+    @apply text-xs uppercase tracking-[0.18em] text-foreground/65 no-underline transition-colors hover:text-foreground;
     text-shadow: 0 1px 12px rgb(0 0 0);
   }
 
@@ -207,9 +205,9 @@
   }
 
   .company-card {
-    @apply block overflow-hidden rounded-[1.25rem] border no-underline backdrop-blur-md;
+    @apply block overflow-hidden rounded-[1.25rem] border no-underline;
     border-color: hsl(var(--border) / 0.72);
-    background: rgb(10 8 5 / 0.88);
+    background: rgb(10 8 5 / 0.92);
     box-shadow: 0 18px 55px rgb(0 0 0 / 0.22);
     transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 450ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -217,8 +215,8 @@
   }
 
   .company-card:hover {
-    border-color: hsl(var(--accent) / 0.58);
-    box-shadow: 0 26px 75px rgb(0 0 0 / 0.4), 0 0 38px rgb(238 171 55 / 0.1);
+    border-color: rgb(255 255 255 / 0.28);
+    box-shadow: 0 26px 75px rgb(0 0 0 / 0.4), 0 0 38px rgb(255 255 255 / 0.05);
     transform: translateY(-6px);
   }
 
@@ -227,26 +225,15 @@
     background: #090806;
   }
 
-  .logo-stage img {
-    max-height: 34%;
-    max-width: 48%;
-    object-fit: contain;
-    transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .company-card:hover .logo-stage img {
-    transform: scale(1.055);
-  }
-
   .experience-logo-stage {
     background: var(--brand-background);
   }
 
-  .experience-logo-stage.white-logo img {
-    filter: brightness(0) invert(1);
+  .experience-logo-stage.white-logo {
+    color: #fff;
   }
 
-  .experience-logo-stage:not(.white-logo) img {
+  .experience-logo-stage:not(.white-logo) .logo-svg {
     filter: drop-shadow(0 4px 18px rgb(0 0 0 / 0.28));
   }
 
@@ -259,32 +246,25 @@
     border-bottom: 0;
   }
 
+  /* Job cards have no border, so hover draws a white ring (matches the jump-to-card spotlight). */
+  .experience-card:hover,
+  .experience-card:focus-visible {
+    box-shadow: 0 0 0 2px rgb(255 255 255 / 0.7), 0 0 60px rgb(255 255 255 / 0.12), 0 26px 75px rgb(0 0 0 / 0.4);
+    outline: none;
+  }
+
+  /* Job cards: one compact block (name + arrow, role, dates) instead of a fixed-height spread. */
   .experience-card .company-card-copy {
-    gap: 1rem;
-    padding: 1.25rem;
-  }
-
-  .experience-detail {
-    @apply pt-1;
-  }
-
-  .technology-chip {
-    @apply text-[0.65rem] uppercase tracking-[0.1em] text-foreground/60;
-  }
-
-  .technology-chip:not(:last-child)::after {
-    content: "·";
-    margin-left: 0.5rem;
-    color: hsl(var(--accent) / 0.55);
+    display: block;
+    min-height: 0;
+    padding: 1.15rem 1.25rem 1.25rem;
   }
 
   .project-logo-stage {
     background: #090806;
   }
 
-  .project-logo-stage img {
-    max-height: 42%;
-    max-width: 60%;
+  .project-logo-stage .logo-svg {
     filter: drop-shadow(0 0 22px rgb(238 171 55 / 0.14));
   }
 
@@ -292,7 +272,6 @@
     @apply flex min-h-44 flex-col justify-between gap-8 p-6;
   }
 
-  .current-pill,
   .private-pill {
     @apply rounded-full border border-accent/20 bg-accent/10 px-2.5 py-1 text-[0.6rem] font-semibold uppercase tracking-[0.12em] text-accent;
   }
@@ -303,8 +282,124 @@
   }
 
   .group:hover .external-arrow {
-    @apply text-accent;
+    @apply text-foreground;
     transform: translate(3px, -3px);
+  }
+
+  .hero-icon-link {
+    @apply inline-flex items-center text-foreground/75;
+    filter: drop-shadow(0 2px 10px rgb(0 0 0 / 0.9));
+    transition: color 250ms ease, transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hero-icon-link:hover,
+  .hero-icon-link:focus-visible {
+    color: #fff;
+    transform: translateY(-2px);
+  }
+
+  /* ---- Hero company links: same grey as the sentence, turning white on hover ---- */
+  .hero-company {
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+    color: inherit;
+    transition: color 250ms ease, text-shadow 250ms ease;
+  }
+
+  .hero-company:hover,
+  .hero-company:focus-visible {
+    color: #fff;
+    text-shadow: 0 0 14px rgb(255 255 255 / 0.55), 0 2px 18px rgb(0 0 0 / 0.95);
+  }
+
+  .hero-company:focus-visible {
+    outline: 1px solid rgb(255 255 255 / 0.6);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Jump-to-card spotlight: same look as hover, eased in/out by .company-card's transition, so it never
+     flashes twice when the cursor ends up over the card. */
+  .company-card.is-spotlit {
+    transform: translateY(-6px);
+    box-shadow: 0 0 0 2px rgb(255 255 255 / 0.7), 0 0 60px rgb(255 255 255 / 0.12), 0 26px 75px rgb(0 0 0 / 0.4);
+  }
+
+  /* ---- Animated logos (see LogoArt.tsx) — they only move while the card is hovered/focused ---- */
+  .logo-svg {
+    width: 48%;
+    height: 34%;
+    overflow: visible;
+    letter-spacing: normal;
+    transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .logo-svg.logo-tall {
+    height: 48%;
+  }
+
+  .logo-svg.logo-project {
+    width: 64%;
+    height: 46%;
+  }
+
+  .company-card:hover .logo-svg,
+  .company-card:focus-visible .logo-svg,
+  .company-card.is-spotlit .logo-svg {
+    transform: scale(1.055);
+  }
+
+  .logo-svg .trace {
+    opacity: 0;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .company-card:hover .logo-svg .trace,
+  .company-card:focus-visible .logo-svg .trace,
+  .company-card.is-spotlit .logo-svg .trace {
+    animation: logo-trace 1.35s cubic-bezier(0.55, 0.1, 0.25, 1) var(--d, 0s) both;
+  }
+
+  .company-card:hover .logo-svg .draw,
+  .company-card:focus-visible .logo-svg .draw,
+  .company-card.is-spotlit .logo-svg .draw {
+    animation: logo-draw 0.95s cubic-bezier(0.55, 0.1, 0.25, 1) var(--d, 0s) both;
+  }
+
+  .company-card:hover .logo-svg .ink,
+  .company-card:focus-visible .logo-svg .ink,
+  .company-card.is-spotlit .logo-svg .ink {
+    animation: logo-ink 0.6s ease-out var(--d, 0.8s) both;
+  }
+
+  .company-card:hover .logo-svg .wipe,
+  .company-card:focus-visible .logo-svg .wipe,
+  .company-card.is-spotlit .logo-svg .wipe {
+    animation: logo-wipe 0.9s cubic-bezier(0.65, 0, 0.35, 1) var(--d, 0.3s) both;
+  }
+
+  .logo-svg .shine {
+    transform: translateX(0);
+  }
+
+  .company-card:hover .logo-svg .shine,
+  .company-card:focus-visible .logo-svg .shine,
+  .company-card.is-spotlit .logo-svg .shine {
+    animation: logo-shine 0.9s cubic-bezier(0.45, 0, 0.25, 1) var(--d, 1s) both;
+  }
+
+  .logo-svg .shackle {
+    transform-box: fill-box;
+    transform-origin: 100% 100%;
+  }
+
+  .company-card:hover .logo-svg .shackle,
+  .company-card:focus-visible .logo-svg .shackle,
+  .company-card.is-spotlit .logo-svg .shackle {
+    animation: logo-draw 0.95s cubic-bezier(0.55, 0.1, 0.25, 1) var(--d, 0s) both,
+      logo-unlock 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.05s both;
   }
 
 }
@@ -327,6 +422,38 @@
 @keyframes star-twinkle-b {
   from { opacity: 0.7; }
   to { opacity: 0.24; }
+}
+
+/* Dash arrays live only inside the keyframes so the at-rest logo is always a solid, untouched stroke. */
+@keyframes logo-trace {
+  0% { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 1; }
+  62% { stroke-dasharray: 1 1; stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dasharray: 1 1; stroke-dashoffset: 0; opacity: 0; }
+}
+
+@keyframes logo-draw {
+  from { stroke-dasharray: 1 1; stroke-dashoffset: 1; }
+  to { stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+}
+
+@keyframes logo-ink {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes logo-wipe {
+  from { clip-path: inset(-20% 100% -20% 0); }
+  to { clip-path: inset(-20% 0 -20% 0); }
+}
+
+@keyframes logo-shine {
+  from { transform: translateX(0); }
+  to { transform: translateX(440px); }
+}
+
+@keyframes logo-unlock {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  40% { transform: translateY(-7px) rotate(-6deg); }
 }
 
 @keyframes rise {

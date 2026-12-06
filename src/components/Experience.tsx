@@ -1,3 +1,4 @@
+import { LogoArt } from "@/components/LogoArt";
 import { experiences } from "@/content";
 import type { CSSProperties } from "react";
 
@@ -9,47 +10,31 @@ export const Experience = () => {
       </div>
 
       <ul className="company-grid">
-        {experiences.map((experience, index) => (
-          <li key={`${experience.company}-${experience.period}`} className="fade-in-view">
+        {experiences.map((experience) => (
+          <li key={`${experience.company}-${experience.period}`} id={experience.anchor} className="scroll-mt-24">
             <a
               href={experience.website}
               target="_blank"
               rel="noreferrer"
               className="company-card experience-card group"
-              aria-label={`Visit ${experience.company}`}
+              aria-label={`${experience.company}: ${experience.role}, ${experience.period}`}
             >
               <div
                 className={`logo-stage experience-logo-stage${experience.whiteLogo ? " white-logo" : ""}`}
                 style={{ "--brand-background": experience.brandBackground } as CSSProperties}
               >
-                <img src={experience.logo} alt={`${experience.company} logo`} loading="lazy" />
+                <LogoArt id={experience.logo} />
               </div>
 
               <div className="company-card-copy">
-                <div className="flex items-center gap-3">
+                <div className="flex items-center justify-between gap-4">
                   <h3 className="text-lg font-semibold tracking-tight">{experience.company}</h3>
-                  {index === 0 && experience.current && <span className="current-pill">Current</span>}
+                  <span className="external-arrow" aria-hidden="true">↗</span>
                 </div>
-
-                <div className="experience-detail">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="text-sm text-foreground/90">{experience.role}</p>
-                      <p className="mt-1 text-xs uppercase tracking-[0.12em] text-muted-foreground">
-                        {experience.period}
-                      </p>
-                    </div>
-                    <span className="external-arrow" aria-hidden="true">↗</span>
-                  </div>
-
-                  {experience.technologies.length > 0 && (
-                    <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies used">
-                      {experience.technologies.map((technology) => (
-                        <li key={technology} className="technology-chip">{technology}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
+                <p className="mt-2 text-sm text-foreground/90">{experience.role}</p>
+                <p className="mt-1 text-xs uppercase tracking-[0.12em] text-muted-foreground">
+                  {experience.period}
+                </p>
               </div>
             </a>
           </li>
